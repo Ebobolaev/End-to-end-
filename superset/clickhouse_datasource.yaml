@@ -1,0 +1,6 @@
+databases:
+  - database_name: "ClickHouse Analytics"
+    sqlalchemy_uri: "clickhousedb+connect://${CLICKHOUSE_USER}:${CLICKHOUSE_PASSWORD}@${CLICKHOUSE_HOST}:${CLICKHOUSE_PORT}/${CLICKHOUSE_DB}"
+    expose_in_sqllab: true
+    allow_run_async: true
+    allow_dml: false
