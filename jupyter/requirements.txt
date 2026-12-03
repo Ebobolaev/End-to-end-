@@ -1,0 +1,4 @@
+clickhouse-connect>=0.8,<2
+jupyterlab>=4,<5
+matplotlib>=3.9,<4
+pandas>=2.2,<4
