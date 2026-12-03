@@ -96,6 +96,27 @@ services:
       superset run -p 8088 --with-threads --reload
       "
 
+  generator:
+    build:
+      context: .
+      dockerfile: generator/Dockerfile
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      GENERATOR_INTERVAL: ${GENERATOR_INTERVAL:-2}
+      GENERATOR_BATCH_SIZE: ${GENERATOR_BATCH_SIZE:-1000}
+      GENERATOR_SEED: ${GENERATOR_SEED:-42}
+      GENERATOR_ANOMALY_RATE: ${GENERATOR_ANOMALY_RATE:-0.01}
+      GENERATOR_HISTORY_DAYS: ${GENERATOR_HISTORY_DAYS:-7}
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    stop_grace_period: 30s
+    restart: unless-stopped
+
 volumes:
   clickhouse_data:
   superset_postgres_data:
