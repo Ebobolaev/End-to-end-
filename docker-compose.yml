@@ -117,6 +117,25 @@ services:
     stop_grace_period: 30s
     restart: unless-stopped
 
+  jupyter:
+    build: ./jupyter
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:?set JUPYTER_TOKEN in .env}
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      - ./notebooks:/work
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      generator:
+        condition: service_started
+
 volumes:
   clickhouse_data:
   superset_postgres_data:
