@@ -9,19 +9,22 @@ SQLALCHEMY_DATABASE_URI = (
 )
 
 CACHE_CONFIG = {
-    "CACHE_TYPE": "RedisCache",
-    "CACHE_DEFAULT_TIMEOUT": 300,
-    "CACHE_KEY_PREFIX": "superset_",
-    "CACHE_REDIS_URL": (
-        f"redis://:{os.environ['REDIS_SUPERSET_PASSWORD']}@"
-        f"superset-redis:6379/0"
-    ),
+    "CACHE_TYPE": "NullCache",
+}
+DATA_CACHE_CONFIG = {
+    "CACHE_TYPE": "NullCache",
+}
+THUMBNAIL_CACHE_CONFIG = {
+    "CACHE_TYPE": "NullCache",
 }
 
 SQLLAB_TIMEOUT = 300
 SUPERSET_WEBSERVER_TIMEOUT = 300
+CHART_DATA_TIMEOUT = 120
+SQLLAB_ASYNC = False
 
 FEATURE_FLAGS = {
     "DASHBOARD_NATIVE_FILTERS": True,
     "DASHBOARD_CROSS_FILTERS": True,
+    "SQLLAB_FORCE_RUN_ASYNC": False,
 }
